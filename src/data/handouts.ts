@@ -1,4 +1,4 @@
-const handoutFormats = ["PDF", "PPTX", "PPT", "PNG", "JPEG", "WEBP", "GIF", "AVIF", "BMP", "TIFF", "HEIC", "HEIF", "ZIP", "RAR"] as const;
+const handoutFormats = ["PDF", "PPTX", "PPT", "PNG", "JPEG", "WEBP", "GIF", "AVIF", "BMP", "TIFF", "HEIC", "HEIF", "ZIP", "RAR", "TXT"] as const;
 export type HandoutFormat = typeof handoutFormats[number];
 
 export type HandoutRelease = {
@@ -55,6 +55,7 @@ function formatOf(filename: string): HandoutFormat | null {
   if (/\.heif$/i.test(filename)) return "HEIF";
   if (/\.zip$/i.test(filename)) return "ZIP";
   if (/\.rar$/i.test(filename)) return "RAR";
+  if (/\.txt$/i.test(filename)) return "TXT";
   return null;
 }
 
