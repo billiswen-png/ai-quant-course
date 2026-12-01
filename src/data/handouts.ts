@@ -38,6 +38,8 @@ export function getHandoutTimestamp(file: WeeklyHandoutFile): {value: string; la
 }
 
 const releasePath = "/billiswen-png/ai-quant-course/releases/download/";
+const publicWeek5Slides = "Week5_Overseas_Teacher_48p.pptx";
+const publicWeek5SlidesUrl = `https://github.com${releasePath}week-05-v1.0/${publicWeek5Slides}`;
 const privateMaterial = /教師|解答|答案|標準解|teacher|solution|answer|private|internal/i;
 
 function formatOf(filename: string): HandoutFormat | null {
@@ -84,10 +86,13 @@ export function getHandoutFiles(release: Pick<HandoutRelease, "assets" | "body">
   const usedUrls = new Set<string>();
   for (const asset of Array.isArray(release.assets) ? release.assets : []) {
     if (!asset || asset.state !== "uploaded" || typeof asset.name !== "string" ||
-        typeof asset.browser_download_url !== "string" || privateMaterial.test(asset.name)) continue;
+        typeof asset.browser_download_url !== "string") continue;
     const format = formatOf(asset.name);
     const url = safeUrl(asset.browser_download_url, true);
-    if (!format || !url || privateMaterial.test(decodedPath(url.pathname)) || usedUrls.has(url.href)) continue;
+    if (!format || !url || usedUrls.has(url.href)) continue;
+    // This exact public Week 5 attachment was explicitly approved for the resource list.
+    const approvedSlides = asset.name === publicWeek5Slides && url.href === publicWeek5SlidesUrl;
+    if (!approvedSlides && (privateMaterial.test(asset.name) || privateMaterial.test(decodedPath(url.pathname)))) continue;
     files.push({name: asset.name, url: url.href, format,
       ...(typeof asset.created_at === "string" && Number.isFinite(Date.parse(asset.created_at)) ? {uploadedAt: asset.created_at} : {}),
       ...(typeof asset.updated_at === "string" && Number.isFinite(Date.parse(asset.updated_at)) ? {updatedAt: asset.updated_at} : {}),
