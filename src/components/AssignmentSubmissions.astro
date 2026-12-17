@@ -17,21 +17,26 @@ const submissions: Partial<Record<string, Submission>> = {
     deadline: "2026-12-08T15:00:00+08:00",
     fileLimitMB: 100,
   },
+  "W08-G": {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScneadgxPWTzrpTiI6eQHvqYdu7A3iRbu4a72P7jH_Agiwu6w/viewform",
+    deadline: "2026-12-23T00:00:00+08:00",
+    fileLimitMB: 100,
+  },
 };
 const slots = Array.from({length: 8}, (_, index) => {
   const week = index + 1;
   const prefix = "W" + String(week).padStart(2, "0");
   return {
     week,
-    title: week === 7 ? "課內驗收" : week === 8 ? "正式成果" : "課程作業",
+    title: week === 8 ? "正式成果發表" : "課程作業",
     items: week === 8
       ? [{code: prefix + "-G", label: "小組正式成果", limit: 100, formats: "格式不限"}]
       : [
           {code: prefix + "-I", label: "個人作業", limit: 100, formats: "格式不限"},
-          {code: prefix + "-G", label: week === 7 ? "小組原型與驗證" : "小組作業", limit: 100, formats: "格式不限"},
+          {code: prefix + "-G", label: "小組作業", limit: 100, formats: "格式不限"},
         ].filter(({code}) => code !== "W04-I"),
   };
-}).filter(({week}) => week !== 2);
+}).filter(({week}) => ![2, 6, 7].includes(week));
 const dateFormat = new Intl.DateTimeFormat("zh-TW", {
   timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", hourCycle: "h23",
@@ -47,13 +52,13 @@ function getSubmission(code: string) {
 <section class="submissions" id="submissions" aria-labelledby="submissions-title">
   <p class="page-kicker">個人實作・分組成果</p>
   <h2 id="submissions-title" class="section-heading">作業繳交</h2>
-  <p>各週依公告繳交；第 2 週不需繳交，第 4 週只繳交小組作業。第 8 週正式成果另行繳交，不覆蓋第 7 週原型。</p>
+  <p>各週依公告繳交；第 2 週不需繳交，第 4 週只繳交小組作業。第 6、7 週不需透過本頁繳交。第 8 週正式成果由各組派一位代表繳交。</p>
   <p class="submission-note">第 1 週個人與小組作業已延長至 2026/11/15（日）15:00（台灣時間），尚未繳交的同學可使用原繳交入口；已繳交者不必重交。</p>
   <ul class="submission-rules">
     <li>個人每人一份，填寫自己的姓名與學號；小組由每組一位代表填寫自己的姓名、學號，並選擇第 1–6 組。</li>
     <li>每次繳交一個檔案，格式不限，單檔上限 100 MB；多個檔案請打包成一個 ZIP，無須轉成 PDF。</li>
     <li>使用自己的 Google 帳號登入，不必事先登記。表單會記錄登入帳號，姓名與學號供授課者核對與批改。</li>
-    <li>每週作業原則上於下一次週三上課前一天（週二）15:00 截止，台灣時間。送出後請確認成功畫面；補交依授課公告。</li>
+    <li>每週作業原則上於下一次週三上課前一天（週二）15:00 截止，台灣時間；第 8 週截止時間以該週欄位為準。送出後請確認成功畫面；補交依授課公告。</li>
     <li>程式與壓縮檔請先移除 API 金鑰、憑證、帳戶資料和真實交易日誌。</li>
   </ul>
   <div class="submission-grid">
@@ -67,7 +72,7 @@ function getSubmission(code: string) {
               <strong>{label}</strong>
               <small>{formats}・1 個檔案・課程上限 {limit} MB</small>
               {entry ? <>
-                <small>截止：<time datetime={entry.deadline}>{dateFormat.format(new Date(entry.deadline))}</time>（台灣時間）</small>
+                <small>截止：<time datetime={entry.deadline}>{code === "W08-G" ? "2026/12/22（二）24:00" : dateFormat.format(new Date(entry.deadline))}</time>（台灣時間）</small>
                 {entry.fileLimitMB < limit && <small>本表單單檔上限：{entry.fileLimitMB} MB</small>}
                 <a class="text-link" href={entry.url} aria-label={`第 ${week} 週：${label}，前往 Google 表單`}>前往繳交 →</a>
               </> : <span class="submission-pending">尚未開放</span>}
