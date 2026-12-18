@@ -36,7 +36,7 @@ const slots = Array.from({length: 8}, (_, index) => {
           {code: prefix + "-G", label: "小組作業", limit: 100, formats: "格式不限"},
         ].filter(({code}) => code !== "W04-I"),
   };
-}).filter(({week}) => ![2, 6, 7].includes(week));
+}).filter(({week}) => ![2, 3, 5, 6, 7].includes(week));
 const dateFormat = new Intl.DateTimeFormat("zh-TW", {
   timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", hourCycle: "h23",
@@ -52,7 +52,7 @@ function getSubmission(code: string) {
 <section class="submissions" id="submissions" aria-labelledby="submissions-title">
   <p class="page-kicker">個人實作・分組成果</p>
   <h2 id="submissions-title" class="section-heading">作業繳交</h2>
-  <p>各週依公告繳交；第 2 週不需繳交，第 4 週只繳交小組作業。第 6、7 週不需透過本頁繳交。第 8 週正式成果由各組派一位代表繳交。</p>
+  <p>本區只列需繳交的週次：第 1 週為個人及小組作業，第 4 週為小組作業，第 8 週正式成果由各組派一位代表繳交。</p>
   <p class="submission-note">第 1 週個人與小組作業已延長至 2026/11/15（日）15:00（台灣時間），尚未繳交的同學可使用原繳交入口；已繳交者不必重交。</p>
   <ul class="submission-rules">
     <li>個人每人一份，填寫自己的姓名與學號；小組由每組一位代表填寫自己的姓名、學號，並選擇第 1–6 組。</li>
