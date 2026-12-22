@@ -70,8 +70,8 @@ function getSubmission(code: string) {
             const entry = getSubmission(code);
             return <li id={code}>
               <strong>{label}</strong>
-              <small>{formats}・{code === "W08-G" ? "每人 1～5" : "1"} 個檔案・單檔上限 {limit} MB</small>
-              {code === "W08-G" && <small>同組成員可分別上傳。每個 Google 帳號只能送出一次，請備齊檔案後再送出，避免重複繳交相同檔案。</small>}
+              <small>{formats}・{code === "W08-G" ? "每次 1～5" : "1"} 個檔案・單檔上限 {limit} MB</small>
+              {code === "W08-G" && <small>截止前，同一個 Google 帳號可重複繳交，不限次數。每次送出都會新增一筆紀錄，不會覆蓋前次繳交。若上傳修正版，建議在檔名標註版本。</small>}
               {entry ? <>
                 <small>截止：<time datetime={entry.deadline}>{code === "W08-G" ? "2026/12/22（二）24:00" : dateFormat.format(new Date(entry.deadline))}</time>（台灣時間）</small>
                 {entry.fileLimitMB < limit && <small>本表單單檔上限：{entry.fileLimitMB} MB</small>}
